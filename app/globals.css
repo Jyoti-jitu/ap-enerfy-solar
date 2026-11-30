@@ -57,6 +57,16 @@
 }
 
 @layer components {
+  @media (max-width: 639px) and (pointer: coarse) {
+    /* Keep touch forms at a readable size when the keyboard opens. */
+    :is(.app-main-content, .auth-page, .modal-overlay, [role="dialog"])
+      :is(input:not([type]), input:is([type="text"], [type="email"], [type="password"], [type="tel"], [type="number"], [type="search"], [type="url"], [type="date"], [type="time"], [type="datetime-local"]), select, textarea) {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      font-size: 1rem;
+    }
+  }
+
   .modal-overlay {
     @apply fixed inset-0 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4;
   }

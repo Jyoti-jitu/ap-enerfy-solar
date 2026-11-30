@@ -149,7 +149,7 @@ export function ReportsClient({ data }: { data: any }) {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left: Revenue Overview Bar Chart (Matches image copy 6.png) */}
         <div className="xl:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-base font-bold text-slate-900">Revenue Overview</h3>
             <div className="flex items-center gap-4 text-xs">
               <span className="flex items-center gap-1.5 text-slate-600">
@@ -205,7 +205,7 @@ export function ReportsClient({ data }: { data: any }) {
           {/* Sales by Product Donut Chart (Matches image copy 6.png) */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex-1">
             <h3 className="text-base font-bold text-slate-900 mb-2">Sales by Product</h3>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <div className="relative h-44 w-44 shrink-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -231,8 +231,8 @@ export function ReportsClient({ data }: { data: any }) {
 
               <div className="min-w-0 flex-auto basis-36 space-y-2 text-xs">
                 {salesByProduct.map((item: any) => (
-                  <div key={item.name} className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-slate-700">
+                  <div key={item.name} className="flex min-w-0 items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 min-w-0 text-slate-700 [overflow-wrap:anywhere]">
                       <span
                         className="h-2.5 w-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: item.color }}
@@ -253,7 +253,7 @@ export function ReportsClient({ data }: { data: any }) {
               <span>Solar Energy Impact</span>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-4">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-2xl font-bold text-slate-900">
                   {environmentalImpact.capacityKw} kW
@@ -363,7 +363,7 @@ export function ReportsClient({ data }: { data: any }) {
 
         {/* Recent Activities (Matches image copy 6.png) */}
         <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-base font-bold text-slate-900">Recent Activities</h3>
             <span className="text-xs font-semibold text-emerald-600 hover:underline cursor-pointer flex items-center gap-0.5">
               View All <ArrowRight className="h-3 w-3" />

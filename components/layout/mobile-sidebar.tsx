@@ -26,9 +26,9 @@ export function MobileSidebar({
 
   // Release the modal when the desktop sidebar takes over after a resize.
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeOnDesktop = () => {
-      if (desktop.matches) onClose();
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
     };
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
@@ -37,7 +37,7 @@ export function MobileSidebar({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in lg:hidden" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in xl:hidden" />
         <Dialog.Content
           id="mobile-navigation"
           aria-describedby={undefined}
@@ -45,7 +45,7 @@ export function MobileSidebar({
             event.preventDefault();
             document.getElementById("mobile-navigation-trigger")?.focus();
           }}
-          className="fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[calc(100%-2rem)] flex-col border-r border-[#1C443C] bg-[#102A2A] shadow-2xl motion-safe:animate-in motion-safe:slide-in-from-left lg:hidden"
+          className="fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[calc(100%-2rem)] flex-col border-r border-[#1C443C] bg-[#102A2A] shadow-2xl motion-safe:animate-in motion-safe:slide-in-from-left xl:hidden"
         >
           <Dialog.Title className="sr-only">Main navigation</Dialog.Title>
           {/* Header with Close Button */}

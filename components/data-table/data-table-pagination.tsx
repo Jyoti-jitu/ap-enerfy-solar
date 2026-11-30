@@ -59,7 +59,7 @@ export function DataTablePagination<TData>({
   };
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 py-3 bg-white border-t border-slate-200 rounded-b-xl text-xs text-slate-600">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 px-4 py-3 bg-white border-t border-slate-200 rounded-b-xl text-xs text-slate-600">
       {/* Left: Record Range Count */}
       <div className="text-slate-600 font-medium">
         Showing <span className="font-semibold text-slate-800">{startRow}-{endRow}</span> of{" "}
@@ -67,14 +67,14 @@ export function DataTablePagination<TData>({
       </div>
 
       {/* Right: Page Navigation Numbers & Controls */}
-      <div className="flex items-center gap-1 self-center sm:self-auto">
+      <div className="flex min-w-0 flex-wrap items-center justify-center gap-1 self-center sm:self-auto">
         {/* First Page */}
         <button
           type="button"
           onClick={() => table.setPageIndex(0)}
           disabled={!table.getCanPreviousPage()}
           title="First Page"
-          className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="size-8 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsLeft className="w-3.5 h-3.5" />
         </button>
@@ -85,13 +85,13 @@ export function DataTablePagination<TData>({
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
           title="Previous Page"
-          className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="size-8 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
 
         {/* Page Number Buttons */}
-        <div className="flex items-center gap-1 mx-1">
+        <div className="contents sm:flex sm:items-center sm:gap-1 sm:mx-1">
           {getPageNumbers().map((p, idx) => {
             if (p === "...") {
               return (
@@ -108,8 +108,9 @@ export function DataTablePagination<TData>({
                 key={pageNum}
                 type="button"
                 onClick={() => table.setPageIndex(pageNum)}
+                aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "w-7 h-7 rounded text-xs font-semibold flex items-center justify-center transition-colors",
+                  "h-8 min-w-8 px-1 rounded text-xs font-semibold flex items-center justify-center transition-colors",
                   isCurrent
                     ? "bg-[#16834B] text-white shadow-xs"
                     : "border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
@@ -127,7 +128,7 @@ export function DataTablePagination<TData>({
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
           title="Next Page"
-          className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="size-8 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
@@ -138,7 +139,7 @@ export function DataTablePagination<TData>({
           onClick={() => table.setPageIndex(pageCount - 1)}
           disabled={!table.getCanNextPage()}
           title="Last Page"
-          className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="size-8 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsRight className="w-3.5 h-3.5" />
         </button>

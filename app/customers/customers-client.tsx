@@ -340,16 +340,18 @@ export function CustomersClient({ initialData }: { initialData: any }) {
             Showing 1-{Math.min(filteredCustomers.length, 8)} of {data.totalCount} customers
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-1">
             <button
               onClick={() => setCurrentPage(1)}
-              className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40"
+              aria-label="First page"
+              className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40"
             >
               <ChevronsLeft className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40"
+              aria-label="Previous page"
+              className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
@@ -358,7 +360,7 @@ export function CustomersClient({ initialData }: { initialData: any }) {
               <button
                 key={pageNum}
                 onClick={() => setCurrentPage(pageNum)}
-                className={`h-7 w-7 rounded-lg text-xs font-semibold ${
+                className={`h-8 min-w-8 px-1 rounded-lg text-xs font-semibold ${
                   currentPage === pageNum
                     ? "bg-emerald-700 text-white shadow-sm"
                     : "border border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -371,20 +373,22 @@ export function CustomersClient({ initialData }: { initialData: any }) {
             <span className="px-1 text-slate-400">...</span>
             <button
               onClick={() => setCurrentPage(31)}
-              className="h-7 w-7 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="h-8 min-w-8 px-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               31
             </button>
 
             <button
               onClick={() => setCurrentPage((p) => p + 1)}
-              className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
+              aria-label="Next page"
+              className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setCurrentPage(31)}
-              className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
+              aria-label="Last page"
+              className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50"
             >
               <ChevronsRight className="h-3.5 w-3.5" />
             </button>

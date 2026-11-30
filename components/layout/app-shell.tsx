@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isAuthPage) {
     return (
-      <main className="min-h-dvh w-full bg-[#081713]">
+      <main className="auth-page min-h-dvh w-full bg-[#081713]">
         {children}
         <Toaster position="top-right" />
       </main>
@@ -82,8 +82,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Workspace Frame */}
       <div
         className={cn(
-          "flex flex-col min-h-dvh w-full transition-[padding] duration-300 ease-in-out motion-reduce:transition-none",
-          isCollapsed ? "lg:pl-[72px]" : "lg:pl-[248px]"
+          "flex flex-col min-h-dvh w-full xl:transition-[padding] xl:duration-300 ease-in-out motion-reduce:transition-none",
+          isCollapsed ? "xl:pl-[72px]" : "xl:pl-[248px]"
         )}
       >
         {/* Sticky Top Navigation Header */}

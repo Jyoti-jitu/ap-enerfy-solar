@@ -36,7 +36,7 @@ export function AppHeader({
           aria-haspopup="dialog"
           aria-expanded={isMobileOpen}
           aria-controls={isMobileOpen ? "mobile-navigation" : undefined}
-          className="grid size-11 shrink-0 place-items-center lg:hidden rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          className="grid size-11 shrink-0 place-items-center xl:hidden rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -48,7 +48,7 @@ export function AppHeader({
             onClick={onToggleCollapse}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-label="Toggle sidebar width"
-            className="hidden lg:flex p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors focus:outline-none"
+            className="hidden xl:flex p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors focus:outline-none"
           >
             {isCollapsed ? (
               <PanelLeftOpen className="w-4 h-4 text-emerald-700" />

@@ -19,7 +19,7 @@ export function AppSidebar({
     <aside
       aria-label="Application Navigation"
       className={cn(
-        "fixed inset-y-0 left-0 z-40 hidden lg:flex flex-col bg-[#102A2A] border-r border-[#1C443C] transition-all duration-300 ease-in-out select-none shadow-xl",
+        "fixed inset-y-0 left-0 z-40 hidden xl:flex flex-col bg-[#102A2A] border-r border-[#1C443C] transition-all duration-300 ease-in-out select-none shadow-xl",
         isCollapsed ? "w-[72px]" : "w-[248px]"
       )}
     >
