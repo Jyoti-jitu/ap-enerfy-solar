@@ -128,7 +128,7 @@ export default function ProfilePage() {
       )}
 
       {/* Profile Card */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-slate-100">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
             {profile.name
@@ -138,14 +138,14 @@ export default function ProfilePage() {
               .slice(0, 2)
               .toUpperCase()}
           </div>
-          <div>
-            <div className="flex items-center gap-2.5">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-xl font-bold text-slate-900">{profile.name}</h2>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase">
                 {profile.role?.replace("_", " ")}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1 flex items-center gap-2">
+            <p className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>@{profile.username || "user"}</span>
               <span>•</span>
               <span className="flex items-center gap-1">

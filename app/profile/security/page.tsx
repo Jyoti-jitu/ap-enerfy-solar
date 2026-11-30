@@ -294,13 +294,13 @@ export default function SecurityProfilePage() {
         ) : (
           <div className="divide-y divide-slate-100">
             {sessions.map((s) => (
-              <div key={s.id} className="py-3.5 flex items-center justify-between gap-4">
+              <div key={s.id} className="py-3.5">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
                     <Laptop className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xs font-bold text-slate-900">{s.ipAddress}</p>
                       {s.isCurrent && (
                         <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
@@ -308,7 +308,7 @@ export default function SecurityProfilePage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate max-w-sm">{s.userAgent}</p>
+                    <p className="text-[11px] text-slate-500 truncate max-w-full sm:max-w-sm">{s.userAgent}</p>
                     <p className="text-[10px] text-slate-400 mt-0.5">
                       Signed in {new Date(s.createdAt).toLocaleDateString()} at {new Date(s.createdAt).toLocaleTimeString()}
                     </p>
@@ -321,7 +321,7 @@ export default function SecurityProfilePage() {
       </div>
 
       {/* Logout Card */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 flex items-center justify-between">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900">Sign Out</h3>
           <p className="text-xs text-slate-500 mt-0.5">End your current session on this device.</p>

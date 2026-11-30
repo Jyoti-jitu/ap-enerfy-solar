@@ -62,7 +62,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-[#071f16] via-[#0b2b1e] to-[#04150e] p-4 sm:p-8">
+    <div className="min-h-dvh w-full flex items-center justify-center bg-gradient-to-br from-[#071f16] via-[#0b2b1e] to-[#04150e] p-4 sm:p-8">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 sm:p-10 border border-emerald-900/20 text-slate-900">
         {/* Brand header */}
         <div className="flex items-center gap-3 mb-8">
@@ -194,7 +194,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <React.Suspense fallback={<div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading...</div>}>
+    <React.Suspense fallback={<div className="min-h-dvh bg-slate-900 flex items-center justify-center text-white">Loading...</div>}>
       <ResetPasswordForm />
     </React.Suspense>
   );

@@ -4,7 +4,7 @@ import { ShieldAlert, ArrowLeft, Home, Sun } from "lucide-react";
 
 export default function AccessDeniedPage() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-slate-50 p-4 sm:p-8">
+    <div className="min-h-dvh w-full flex items-center justify-center bg-slate-50 p-4 sm:p-8">
       <div className="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8 sm:p-12 border border-slate-200 text-center">
         {/* Brand header */}
         <div className="flex items-center justify-center gap-2 mb-6">

@@ -115,7 +115,7 @@ export function DashboardClient({ data }: { data: any }) {
             </Link>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto overscroll-x-contain">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-100 text-slate-900 font-bold">

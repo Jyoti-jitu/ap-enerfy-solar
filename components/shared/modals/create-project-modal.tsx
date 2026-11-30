@@ -77,8 +77,8 @@ export function CreateProjectModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl transition-all">
+    <div className="modal-overlay z-50">
+      <div className="relative w-full max-w-xl rounded-2xl bg-white p-4 sm:p-6 shadow-2xl transition-all">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">

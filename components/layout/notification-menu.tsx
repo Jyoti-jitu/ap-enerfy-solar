@@ -106,7 +106,7 @@ export function NotificationMenu() {
         <button
           type="button"
           aria-label="View notifications"
-          className="relative p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="relative grid size-11 place-items-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           <Bell className="w-5 h-5" />
           {unreadCount > 0 && (
@@ -119,12 +119,14 @@ export function NotificationMenu() {
 
       <Popover.Portal>
         <Popover.Content
+          aria-label="Notifications"
           align="end"
           sideOffset={8}
-          className="z-50 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150"
+          collisionPadding={8}
+          className="z-50 flex w-80 sm:w-96 max-w-[var(--radix-popover-content-available-width)] max-h-[var(--radix-popover-content-available-height)] flex-col bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden motion-safe:animate-in motion-safe:fade-in-50 motion-safe:zoom-in-95 duration-150"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-100 bg-slate-50/70">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-sm text-slate-800">Notifications</span>
               {unreadCount > 0 && (
@@ -145,7 +147,7 @@ export function NotificationMenu() {
           </div>
 
           {/* Notifications List */}
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+          <div className="min-h-0 max-h-80 overflow-y-auto divide-y divide-slate-100">
             {notifications.length === 0 ? (
               <div className="p-8 text-center text-slate-400 text-xs">
                 No notifications right now.
@@ -193,7 +195,7 @@ export function NotificationMenu() {
           </div>
 
           {/* Footer Action */}
-          <div className="p-2 border-t border-slate-100 bg-slate-50/50 text-center">
+          <div className="shrink-0 p-2 border-t border-slate-100 bg-slate-50/50 text-center">
             <Link
               href="/notifications"
               onClick={() => setIsOpen(false)}

@@ -134,28 +134,28 @@ export function KPICard({
   return (
     <div
       className={cn(
-        "relative flex items-center gap-4 rounded-xl border p-5 transition-all duration-200 hover:shadow-sm",
+        "relative flex min-w-0 flex-wrap items-center gap-2.5 rounded-xl border p-3 sm:p-4 transition-shadow duration-200 hover:shadow-sm",
         styles.bg,
         className
       )}
     >
       <div
         className={cn(
-          "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-105",
+          "flex size-9 shrink-0 items-center justify-center rounded-lg sm:size-10 transition-transform duration-200 hover:scale-105",
           styles.iconBg
         )}
       >
         {renderIcon()}
       </div>
 
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-slate-800 truncate">{title}</p>
-        <p className="mt-1 text-2xl font-black tracking-tight text-slate-950 truncate">
+      <div className="min-w-0 flex-auto basis-24 [overflow-wrap:anywhere]">
+        <p className="text-xs font-semibold text-slate-800">{title}</p>
+        <p className="mt-1 text-lg sm:text-xl xl:text-2xl font-black tracking-tight tabular-nums text-slate-950">
           {value}
         </p>
 
         {(change || subtext) && (
-          <div className="mt-1 flex items-center gap-1.5 text-xs">
+          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs">
             {change && (
               <span
                 className={cn(
@@ -169,7 +169,7 @@ export function KPICard({
             {subtext && (
               <span
                 className={cn(
-                  "truncate font-medium",
+                  "font-medium",
                   subtextColor === "emerald"
                     ? "text-emerald-800"
                     : subtextColor === "rose"

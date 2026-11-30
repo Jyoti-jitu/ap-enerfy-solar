@@ -70,7 +70,7 @@ export default async function PurchasesPage() {
           <div className="p-4 border-b border-slate-200">
             <h3 className="text-base font-bold text-slate-900">Recent Purchase Orders</h3>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto overscroll-x-contain">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-600 font-semibold">

@@ -44,14 +44,14 @@ export function UserMenu() {
         <button
           type="button"
           aria-label="User Account Menu"
-          className="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-full hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2 p-1 xl:px-2 rounded-full hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           {/* Circular Green User Avatar matching reference screenshots */}
           <div className="w-8 h-8 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shadow-sm border border-emerald-600/30">
             {initials}
           </div>
 
-          <div className="hidden sm:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             <span className="text-xs font-semibold text-slate-800 max-w-[120px] truncate">
               {userName.split(" ")[0]}
             </span>
@@ -64,7 +64,7 @@ export function UserMenu() {
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl p-1.5 space-y-1 animate-in fade-in-50 zoom-in-95 duration-100"
+          className="z-50 w-64 max-w-[var(--radix-dropdown-menu-content-available-width)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-1.5 space-y-1 animate-in fade-in-50 zoom-in-95 duration-100"
         >
           {/* User Info Header */}
           <div className="p-3 bg-gradient-to-br from-emerald-50 to-slate-50 rounded-xl border border-emerald-100/60 mb-1">

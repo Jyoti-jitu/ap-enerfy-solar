@@ -113,100 +113,103 @@ export function GlobalSearch() {
   }, {} as Record<string, SearchEntry[]>);
 
   return (
-    <>
-      {/* Header Search Trigger Button */}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="w-full max-w-sm lg:max-w-md h-9 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white text-slate-500 hover:text-slate-800 text-xs flex items-center justify-between transition-all shadow-xs group focus:outline-none focus:ring-1 focus:ring-emerald-500"
-      >
-        <div className="flex items-center gap-2 truncate">
-          <Search className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
-          <span className="truncate">Search customers, invoices, projects...</span>
-        </div>
-        <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded shadow-xs">
-          <span className="text-xs">⌘</span>K
-        </kbd>
-      </button>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild>
+        <button
+          type="button"
+          aria-label="Search customers, invoices, projects"
+          className="size-11 sm:w-full max-w-sm lg:max-w-md justify-center sm:px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white text-slate-500 hover:text-slate-800 text-xs flex items-center sm:justify-between transition-all shadow-xs group focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        >
+          <div className="flex min-w-0 items-center gap-2">
+            <Search className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+            <span className="hidden sm:block truncate">Search customers, invoices, projects...</span>
+          </div>
+          <kbd className="hidden shrink-0 lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded shadow-xs">
+            <span className="text-xs">⌘</span>K
+          </kbd>
+        </button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-150 animate-in fade-in" />
+        <Dialog.Content aria-describedby={undefined} className="fixed inset-x-0 top-3 sm:top-[10dvh] mx-auto z-50 flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[80dvh] w-[calc(100%-1.5rem)] max-w-xl flex-col bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden motion-safe:animate-in motion-safe:fade-in-50 duration-150">
+          <Dialog.Title className="sr-only">Search</Dialog.Title>
+          {/* Search Input Bar */}
+          <div className="flex shrink-0 items-center px-3 sm:px-4 py-3 border-b border-slate-200">
+            <Search className="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Type to search customers, invoices, projects, products..."
+              aria-label="Search records"
+              className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="p-1 rounded-md text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+            <Dialog.Close type="button" aria-label="Close search" className="ml-1 grid size-8 shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-100">
+              <X className="size-4" />
+            </Dialog.Close>
+          </div>
 
-      {/* Accessible Command Palette Dialog */}
-      <Dialog.Root open={open} onOpenChange={setOpen}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-150 animate-in fade-in" />
-          <Dialog.Content className="fixed top-[15%] left-1/2 -translate-x-1/2 z-50 w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
-            {/* Search Input Bar */}
-            <div className="flex items-center px-4 py-3 border-b border-slate-200">
-              <Search className="w-5 h-5 text-emerald-600 mr-3 flex-shrink-0" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type to search customers, invoices, projects, products..."
-                autoFocus
-                className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
-              />
-              {query && (
-                <button
-                  onClick={() => setQuery("")}
-                  className="p-1 rounded-md text-slate-400 hover:text-slate-600"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            {/* Search Results List */}
-            <div className="max-h-[60vh] overflow-y-auto p-2 divide-y divide-slate-100">
-              {Object.keys(grouped).length === 0 ? (
-                <div className="py-12 text-center text-slate-400 text-xs">
-                  No matching records found for "{query}".
-                </div>
-              ) : (
-                Object.entries(grouped).map(([category, items]) => (
-                  <div key={category} className="py-2 first:pt-0 last:pb-0">
-                    <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      {category}
-                    </div>
-                    <div className="space-y-0.5 mt-1">
-                      {items.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                          <button
-                            key={item.id}
-                            onClick={() => handleSelect(item.href)}
-                            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-xs hover:bg-emerald-50 hover:text-emerald-900 transition-colors group focus:outline-none"
-                          >
-                            <div className="w-7 h-7 rounded-md bg-slate-100 group-hover:bg-emerald-100 text-slate-600 group-hover:text-emerald-700 flex items-center justify-center flex-shrink-0">
-                              <Icon className="w-3.5 h-3.5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-semibold text-slate-800 group-hover:text-emerald-900 truncate">
-                                {item.title}
-                              </p>
-                              {item.subtitle && (
-                                <p className="text-[11px] text-slate-400 truncate">
-                                  {item.subtitle}
-                                </p>
-                              )}
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </button>
-                        );
-                      })}
-                    </div>
+          {/* Search Results List */}
+          <div className="min-h-0 overflow-y-auto p-2 divide-y divide-slate-100">
+            {Object.keys(grouped).length === 0 ? (
+              <div className="py-12 text-center text-slate-400 text-xs">
+                No matching records found for "{query}".
+              </div>
+            ) : (
+              Object.entries(grouped).map(([category, items]) => (
+                <div key={category} className="py-2 first:pt-0 last:pb-0">
+                  <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    {category}
                   </div>
-                ))
-              )}
-            </div>
+                  <div className="space-y-0.5 mt-1">
+                    {items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => handleSelect(item.href)}
+                          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-xs hover:bg-emerald-50 hover:text-emerald-900 transition-colors group focus:outline-none"
+                        >
+                          <div className="w-7 h-7 rounded-md bg-slate-100 group-hover:bg-emerald-100 text-slate-600 group-hover:text-emerald-700 flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-semibold text-slate-800 group-hover:text-emerald-900 truncate">
+                              {item.title}
+                            </p>
+                            {item.subtitle && (
+                              <p className="text-[11px] text-slate-400 truncate">
+                                {item.subtitle}
+                              </p>
+                            )}
+                          </div>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
 
-            {/* Footer Navigation Tip */}
-            <div className="px-4 py-2 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Press <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded">ESC</kbd> to close</span>
-              <span>AP Enerfy Solar Global Index</span>
-            </div>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </>
+          {/* Footer Navigation Tip */}
+          <div className="px-4 py-2 border-t border-slate-100 bg-slate-50/70 hidden sm:flex shrink-0 items-center justify-between text-[11px] text-slate-400">
+            <span>Press <kbd className="px-1 py-0.5 bg-white border border-slate-200 rounded">ESC</kbd> to close</span>
+            <span>AP Enerfy Solar Global Index</span>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

@@ -221,12 +221,12 @@ export function ProductSearchCombobox({
     >
       {/* Header Bar */}
       <div className="flex items-center justify-between gap-2 border-b border-emerald-200/70 pb-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#145C32] text-white">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#145C32] text-white">
             <Package className="w-3.5 h-3.5" />
           </span>
           <div>
-            <h4 className="text-xs font-bold text-slate-900 flex items-center gap-2">
+            <h4 className="text-xs font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
               Select Product from Inventory
               <span className="text-[10px] font-normal text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
                 Type letters to recommend
@@ -237,7 +237,7 @@ export function ProductSearchCombobox({
 
         <div className="flex items-center gap-2">
           {addedItemMessage && (
-            <span className="text-[11px] font-medium text-emerald-700 bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 rounded-md animate-fade-in flex items-center gap-1">
+            <span className="text-[11px] font-medium text-emerald-700 [overflow-wrap:anywhere] bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 rounded-md animate-fade-in flex items-center gap-1">
               <Check className="w-3 h-3 text-emerald-600" />
               {addedItemMessage}
             </span>
@@ -249,7 +249,7 @@ export function ProductSearchCombobox({
               onToggleOpen(false);
               onClose?.();
             }}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+            className="grid size-9 shrink-0 place-items-center rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
             title="Close Searchbar"
           >
             <X className="w-4 h-4" />
@@ -290,7 +290,7 @@ export function ProductSearchCombobox({
         {searchTerm.trim().length > 0 && (
           <div
             onClick={() => handleAddCustom(searchTerm)}
-            className="p-2.5 bg-emerald-50/60 hover:bg-emerald-100/70 cursor-pointer flex items-center justify-between text-xs text-[#145C32] font-semibold transition-colors border-b border-emerald-200/60"
+            className="p-2.5 bg-emerald-50/60 hover:bg-emerald-100/70 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs text-[#145C32] [overflow-wrap:anywhere] font-semibold transition-colors border-b border-emerald-200/60"
           >
             <div className="flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
@@ -307,7 +307,7 @@ export function ProductSearchCombobox({
         {/* Matching products from inventory */}
         {filteredProducts.length > 0 ? (
           <div className="p-1 space-y-0.5">
-            <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+            <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex flex-wrap items-center justify-between gap-x-2">
               <span>Inventory Recommendations ({filteredProducts.length})</span>
               <span>Click or Press Enter to Add</span>
             </div>
@@ -323,7 +323,7 @@ export function ProductSearchCombobox({
                   key={p.id}
                   onClick={() => handleChooseProduct(p)}
                   onMouseEnter={() => setHighlightedIndex(idx)}
-                  className={`p-2.5 rounded-lg cursor-pointer transition-colors flex items-center justify-between text-xs gap-3 ${
+                  className={`p-2.5 rounded-lg cursor-pointer transition-colors flex flex-col items-start sm:flex-row sm:items-center justify-between text-xs gap-2 sm:gap-3 ${
                     isHighlighted ? "bg-emerald-50/80 text-slate-900 border border-emerald-200" : "hover:bg-slate-50 text-slate-700"
                   }`}
                 >
@@ -359,8 +359,8 @@ export function ProductSearchCombobox({
                   </div>
 
                   {/* Right side: Rate & Add CTA */}
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="text-right">
+                  <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:shrink-0">
+                    <div className="sm:text-right">
                       <div className="font-mono font-bold text-slate-900 text-xs">
                         {formatINR(rate)}
                       </div>

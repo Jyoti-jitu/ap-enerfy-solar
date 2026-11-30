@@ -66,8 +66,8 @@ export function EditInvoiceClient({ invoice }: EditInvoiceClientProps) {
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-6 pb-16">
       {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
           <Button variant="outline" size="sm" asChild className="gap-1.5">
             <Link href={`/invoices/${invoice.id}`}>
               <ArrowLeft className="w-4 h-4" />

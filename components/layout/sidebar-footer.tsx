@@ -28,7 +28,7 @@ export function SidebarFooter({
   return (
     <div className="border-t border-[#1C443C] bg-gradient-to-t from-[#0C1F1F] to-[#102A2A] p-3.5 transition-all">
       {/* Solar Panel & Sunset Photorealistic Visual Treatment */}
-      <div className="relative rounded-xl overflow-hidden border border-emerald-500/20 shadow-inner group">
+      <div className="relative rounded-xl overflow-hidden border border-emerald-500/20 shadow-inner group [@media(max-height:500px)]:hidden">
         {/* CSS Visual Artwork of Solar Installation under golden sunset */}
         <div className="h-24 w-full bg-gradient-to-b from-[#193d35] via-[#21493f] to-[#0d2621] relative flex flex-col justify-end p-2.5 overflow-hidden">
           {/* Sun Glow Behind Mountains / Panels */}

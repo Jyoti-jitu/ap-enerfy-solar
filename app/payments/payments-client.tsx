@@ -60,7 +60,7 @@ export function PaymentsClient({ initialData }: { initialData: any }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Payments & Collections
@@ -70,7 +70,7 @@ export function PaymentsClient({ initialData }: { initialData: any }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition-all active:scale-[0.98]"
@@ -107,7 +107,7 @@ export function PaymentsClient({ initialData }: { initialData: any }) {
       </div>
 
       {/* Pastel KPI Cards Grid (Matches image copy 5.png) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
         <KPICard
           title="Total Receipts"
           value={formatCurrency(data.kpis.totalReceipts)}
@@ -233,7 +233,7 @@ export function PaymentsClient({ initialData }: { initialData: any }) {
 
           {/* Table (Matches image copy 5.png) */}
           <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto overscroll-x-contain">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50/70 text-slate-600 font-semibold">
@@ -371,8 +371,8 @@ export function PaymentsClient({ initialData }: { initialData: any }) {
 
       {/* Payment Detail Modal */}
       {selectedPayment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="modal-overlay z-50">
+          <div className="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b">
               <div>
                 <span className="text-xs font-bold text-emerald-600 uppercase">

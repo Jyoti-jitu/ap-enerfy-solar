@@ -93,7 +93,7 @@ export function DataTable<TData, TValue>({
       )}
     >
       {/* Table Container with Horizontal Scroll */}
-      <div className="w-full overflow-x-auto no-scrollbar">
+      <div className="w-full overflow-x-auto overscroll-x-contain">
         <table className="w-full text-left text-xs border-collapse">
           {/* Table Header */}
           <thead

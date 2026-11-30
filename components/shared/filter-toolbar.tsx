@@ -29,10 +29,10 @@ export function FilterToolbar({
 }: FilterToolbarProps) {
   return (
     <div className={cn("space-y-2.5 mb-4", className)}>
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-white p-3 sm:p-3.5 rounded-xl border border-slate-200 shadow-xs">
+      <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3 bg-white p-3 sm:p-3.5 rounded-xl border border-slate-200 shadow-xs">
         {/* Left Section: Search Input */}
         {onSearchChange && (
-          <div className="relative flex-1 max-w-md">
+          <div className="relative min-w-0 w-full lg:flex-[1_1_14rem] lg:max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -54,7 +54,7 @@ export function FilterToolbar({
         )}
 
         {/* Center / Right Section: Dropdowns, Reset & Export */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 [&>select]:max-w-full">
           {filters}
 
           {onResetFilters && (

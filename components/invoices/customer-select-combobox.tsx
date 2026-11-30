@@ -185,11 +185,11 @@ export function CustomerSelectCombobox({
         <div className="rounded-xl border border-emerald-300 bg-gradient-to-br from-emerald-50/90 via-emerald-50/50 to-white p-4 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200/80 pb-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
                 <Sparkles className="h-4 w-4" />
               </span>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 flex items-center gap-2">
+                <h4 className="text-xs font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
                   New Customer Registration
                   <Badge variant="outline" className="bg-emerald-100/80 text-emerald-800 border-emerald-300 text-[10px] font-semibold py-0">
                     Auto-created on invoice save
@@ -348,7 +348,7 @@ export function CustomerSelectCombobox({
         /* CASE 2: Customer Selected Card */
         <div className="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3.5 shadow-2xs transition-all">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-slate-900 text-sm">
                   {selectedCustomer.name}
@@ -449,12 +449,12 @@ export function CustomerSelectCombobox({
 
           {/* Autocomplete Suggestions Dropdown */}
           {isOpen && (
-            <div className="absolute left-0 right-0 top-full mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-50 max-h-72 overflow-y-auto overflow-x-hidden divide-y divide-slate-100">
+            <div className="absolute inset-x-0 top-full mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-20 max-h-[min(18rem,45dvh)] overflow-y-auto overscroll-contain divide-y divide-slate-100 [overflow-wrap:anywhere]">
               {/* Option to create a new customer directly with typed text */}
               {searchTerm.trim().length > 0 && (
                 <div
                   onClick={() => handleStartCreateNew(searchTerm)}
-                  className="p-2.5 bg-emerald-50/70 hover:bg-emerald-100/80 cursor-pointer flex items-center justify-between text-xs text-[#145C32] font-semibold transition-colors border-b border-emerald-200/60"
+                  className="p-2.5 bg-emerald-50/70 hover:bg-emerald-100/80 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs text-[#145C32] font-semibold transition-colors border-b border-emerald-200/60"
                 >
                   <div className="flex items-center gap-2">
                     <UserPlus className="w-4 h-4 text-emerald-600" />
@@ -481,12 +481,12 @@ export function CustomerSelectCombobox({
                         key={customer.id}
                         onClick={() => handleSelect(customer)}
                         onMouseEnter={() => setHighlightedIndex(idx)}
-                        className={`p-2.5 rounded-lg cursor-pointer transition-colors flex items-center justify-between text-xs ${
+                        className={`p-2.5 rounded-lg cursor-pointer transition-colors flex flex-wrap items-center justify-between gap-1.5 text-xs ${
                           isHighlighted ? "bg-slate-100 text-slate-900" : "hover:bg-slate-50 text-slate-700"
                         }`}
                       >
-                        <div className="space-y-0.5">
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-semibold text-slate-900">
                               {customer.name}
                             </span>
@@ -501,7 +501,7 @@ export function CustomerSelectCombobox({
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-3 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
                             {customer.mobile && <span>📱 {customer.mobile}</span>}
                             <span>📍 {customer.city}, {customer.state}</span>
                             {customer.solarCapacity && (
@@ -535,7 +535,7 @@ export function CustomerSelectCombobox({
                     type="button"
                     size="sm"
                     onClick={() => handleStartCreateNew(searchTerm)}
-                    className="bg-[#145C32] hover:bg-[#145C32]/90 text-white text-xs gap-1.5"
+                    className="min-h-8 h-auto max-w-full whitespace-normal text-left bg-[#145C32] hover:bg-[#145C32]/90 text-white text-xs gap-1.5"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     <span>Create &quot;{searchTerm}&quot; as New Customer</span>

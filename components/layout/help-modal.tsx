@@ -15,7 +15,7 @@ export function HelpModal({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-150 animate-in fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+        <Dialog.Content className="fixed inset-x-0 top-1/2 mx-auto [translate:0_-50%] z-50 w-[calc(100%-1.5rem)] max-h-[calc(100dvh-1.5rem)] max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-6 overflow-y-auto overscroll-contain animate-in fade-in-50 zoom-in-95 duration-150">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
             <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
               <Sun className="w-5 h-5 text-emerald-700" />
@@ -47,7 +47,7 @@ export function HelpModal({
 
             <div className="space-y-2">
               <p className="font-semibold text-slate-800">Keyboard Shortcuts</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
                   <span>Global Search</span>
                   <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-mono">⌘K</kbd>

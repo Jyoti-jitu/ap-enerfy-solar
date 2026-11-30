@@ -49,7 +49,7 @@ export function ReportsClient({ data }: { data: any }) {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Reports & Analytics
@@ -94,7 +94,7 @@ export function ReportsClient({ data }: { data: any }) {
       </div>
 
       {/* Pastel KPI Cards Grid (Matches image copy 6.png - 6 cards) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 sm:gap-4">
         <KPICard
           title="Total Sales"
           value={formatCurrency(kpis.totalSales)}
@@ -146,9 +146,9 @@ export function ReportsClient({ data }: { data: any }) {
       </div>
 
       {/* Middle Row: Revenue Overview Bar Chart + Sales by Product & Impact */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left: Revenue Overview Bar Chart (Matches image copy 6.png) */}
-        <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="xl:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-base font-bold text-slate-900">Revenue Overview</h3>
             <div className="flex items-center gap-4 text-xs">
@@ -201,7 +201,7 @@ export function ReportsClient({ data }: { data: any }) {
         </div>
 
         {/* Right: Sales by Product Donut & Solar Impact */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
+        <div className="xl:col-span-5 flex flex-col gap-4">
           {/* Sales by Product Donut Chart (Matches image copy 6.png) */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm flex-1">
             <h3 className="text-base font-bold text-slate-900 mb-2">Sales by Product</h3>
@@ -229,7 +229,7 @@ export function ReportsClient({ data }: { data: any }) {
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs flex-1">
+              <div className="min-w-0 flex-auto basis-36 space-y-2 text-xs">
                 {salesByProduct.map((item: any) => (
                   <div key={item.name} className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-slate-700">
@@ -278,14 +278,14 @@ export function ReportsClient({ data }: { data: any }) {
       </div>
 
       {/* Bottom Row: Installation Status Donut, Top Customers, Recent Activities */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Installation Status (Matches image copy 6.png) */}
-        <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 className="text-base font-bold text-slate-900 mb-4">
             Installation Status
           </h3>
 
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4">
             <div className="relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full border-8 border-emerald-500 border-t-blue-500 border-r-amber-400">
               <div className="text-center">
                 <span className="text-xl font-bold text-slate-900">92%</span>
@@ -293,7 +293,7 @@ export function ReportsClient({ data }: { data: any }) {
               </div>
             </div>
 
-            <div className="space-y-2 text-xs flex-1">
+            <div className="min-w-0 flex-auto basis-36 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-slate-600">
                   <span className="h-2 w-2 rounded-full bg-emerald-600" />
@@ -335,32 +335,34 @@ export function ReportsClient({ data }: { data: any }) {
         </div>
 
         {/* Top Customers (Matches image copy 6.png) */}
-        <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 className="text-base font-bold text-slate-900 mb-4">Top Customers</h3>
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-slate-100 text-slate-400 font-semibold pb-2">
-                <th className="pb-2">Customer</th>
-                <th className="pb-2 text-right">Total Business</th>
-                <th className="pb-2 text-right">Last Invoice</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {topCustomers.map((cust: any) => (
-                <tr key={cust.name} className="hover:bg-slate-50/50">
-                  <td className="py-2.5 font-medium text-slate-800">{cust.name}</td>
-                  <td className="py-2.5 text-right font-bold text-slate-900">
-                    {formatCurrency(cust.totalBusiness)}
-                  </td>
-                  <td className="py-2.5 text-right text-slate-500">{cust.lastInvoice}</td>
+          <div className="overflow-x-auto overscroll-x-contain" role="region" aria-label="Top customers" tabIndex={0}>
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-100 text-slate-400 font-semibold pb-2">
+                  <th className="pb-2">Customer</th>
+                  <th className="pb-2 text-right">Total Business</th>
+                  <th className="pb-2 text-right">Last Invoice</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {topCustomers.map((cust: any) => (
+                  <tr key={cust.name} className="hover:bg-slate-50/50">
+                    <td className="py-2.5 font-medium text-slate-800">{cust.name}</td>
+                    <td className="py-2.5 text-right font-bold text-slate-900">
+                      {formatCurrency(cust.totalBusiness)}
+                    </td>
+                    <td className="py-2.5 text-right text-slate-500">{cust.lastInvoice}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Recent Activities (Matches image copy 6.png) */}
-        <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-base font-bold text-slate-900">Recent Activities</h3>
             <span className="text-xs font-semibold text-emerald-600 hover:underline cursor-pointer flex items-center gap-0.5">

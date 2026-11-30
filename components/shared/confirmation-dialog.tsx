@@ -49,7 +49,7 @@ export function ConfirmationDialog({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 sm:p-6 overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+        <Dialog.Content className="fixed inset-x-0 top-1/2 mx-auto [translate:0_-50%] z-50 w-[calc(100%-1.5rem)] max-h-[calc(100dvh-1.5rem)] max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 sm:p-6 overflow-y-auto overscroll-contain animate-in fade-in-50 zoom-in-95 duration-150">
           <div className="flex items-start gap-3.5">
             {getIcon()}
             <div className="flex-1 min-w-0">
@@ -62,7 +62,7 @@ export function ConfirmationDialog({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 mt-6 pt-3 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 mt-6 pt-3 border-t border-slate-100">
             <button
               type="button"
               disabled={loading}

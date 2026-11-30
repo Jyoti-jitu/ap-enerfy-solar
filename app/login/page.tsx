@@ -98,11 +98,11 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#081e14] text-white">
+    <div className="min-h-dvh w-full flex flex-col lg:flex-row bg-[#081e14] text-white">
       {/* ------------------------------------------------------------- */}
       {/* LEFT SECTION — AP ENERFY BRANDING & VISUAL PRESENTATION     */}
       {/* ------------------------------------------------------------- */}
-      <div className="lg:w-1/2 xl:w-7/12 relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 overflow-hidden bg-gradient-to-br from-[#071f16] via-[#0b2b1e] to-[#04150e]">
+      <div className="lg:w-1/2 xl:w-7/12 relative flex flex-col justify-between px-5 py-5 sm:px-10 sm:py-7 lg:p-12 xl:p-16 overflow-hidden bg-gradient-to-br from-[#071f16] via-[#0b2b1e] to-[#04150e]">
         {/* Subtle Solar Mesh Background Overlay */}
         <div className="absolute inset-0 opacity-15 pointer-events-none">
           <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -110,13 +110,13 @@ function LoginForm() {
 
         {/* Brand Header */}
         <div className="relative z-10 flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-amber-500/20 border border-amber-300/30">
+          <div className="size-10 sm:size-12 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-amber-500/20 border border-amber-300/30">
             <Sun className="w-7 h-7 text-[#071f16] fill-amber-300" />
           </div>
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-2xl font-black tracking-tight text-white">AP ENERFY</span>
-              <span className="text-2xl font-black tracking-tight text-amber-400">SOLAR</span>
+            <div className="flex flex-wrap items-center gap-x-1.5">
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-white">AP ENERFY</span>
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-amber-400">SOLAR</span>
             </div>
             <p className="text-xs uppercase tracking-widest text-emerald-400/90 font-semibold">
               Enterprise Solar ERP & Billing System
@@ -125,7 +125,7 @@ function LoginForm() {
         </div>
 
         {/* Central Visual / Value Proposition */}
-        <div className="relative z-10 my-12 lg:my-0 max-w-xl">
+        <div className="relative z-10 hidden lg:block lg:my-8 max-w-xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-6 backdrop-blur-md">
             <Zap className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
             <span>Clean Energy. Smart Business.</span>
@@ -168,7 +168,7 @@ function LoginForm() {
         </div>
 
         {/* Footer info */}
-        <div className="relative z-10 text-xs text-emerald-400/60 hidden sm:flex items-center justify-between">
+        <div className="relative z-10 text-xs text-emerald-400/60 hidden lg:flex flex-wrap items-center justify-between gap-2">
           <span>Headquarters: Bhubaneswar, Odisha</span>
           <span>ISO 9001:2015 Certified System</span>
         </div>
@@ -177,7 +177,7 @@ function LoginForm() {
       {/* ------------------------------------------------------------- */}
       {/* RIGHT SECTION — ENTERPRISE LOGIN FORM                        */}
       {/* ------------------------------------------------------------- */}
-      <div className="lg:w-1/2 xl:w-5/12 bg-white text-slate-900 flex flex-col justify-between p-8 sm:p-12 lg:p-16">
+      <div className="lg:w-1/2 xl:w-5/12 login-form-panel flex-1 lg:flex-none bg-white text-slate-900 flex flex-col justify-between px-5 py-7 sm:p-10 lg:p-12 xl:p-16">
         <div className="w-full max-w-md mx-auto my-auto">
           {/* Header */}
           <div className="mb-8">
@@ -226,7 +226,7 @@ function LoginForm() {
                     if (fieldErrors.identifier) setFieldErrors({ ...fieldErrors, identifier: undefined });
                   }}
                   placeholder="name@apenerfy.com or username"
-                  className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 transition-all ${
+                  className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 transition-all ${
                     fieldErrors.identifier
                       ? "border-red-500 focus:ring-red-200 bg-red-50/30"
                       : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-100"
@@ -270,7 +270,7 @@ function LoginForm() {
                     if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: undefined });
                   }}
                   placeholder="••••••••"
-                  className={`w-full pl-10 pr-11 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 transition-all ${
+                  className={`w-full pl-10 pr-11 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 transition-all ${
                     fieldErrors.password
                       ? "border-red-500 focus:ring-red-200 bg-red-50/30"
                       : "border-slate-300 focus:border-emerald-600 focus:ring-emerald-100"

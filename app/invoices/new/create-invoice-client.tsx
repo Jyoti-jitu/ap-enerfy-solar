@@ -242,8 +242,8 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-6 pb-16">
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
           <Button variant="outline" size="sm" asChild className="gap-1.5">
             <Link href="/invoices">
               <ArrowLeft className="w-4 h-4" />
@@ -419,29 +419,31 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
           />
         )}
 
-        <div className="overflow-x-auto border border-slate-200 rounded-lg">
-          <table className="w-full text-xs text-left">
-            <thead className="bg-[#145C32] text-white font-semibold">
-              <tr>
-                <th className="py-2 px-3 w-8">#</th>
-                <th className="py-2 px-3 min-w-[200px]">Description</th>
-                <th className="py-2 px-2 w-24">HSN/SAC</th>
-                <th className="py-2 px-2 w-16">Qty</th>
-                <th className="py-2 px-2 w-16">Unit</th>
-                <th className="py-2 px-2 w-24 text-right">Rate (₹)</th>
-                <th className="py-2 px-2 w-20 text-center">GST %</th>
-                <th className="py-2 px-3 w-28 text-right">Taxable</th>
-                <th className="py-2 px-2 w-10 text-center"></th>
+        <div className="line-item-editor overflow-x-auto overscroll-x-contain border border-slate-200 rounded-lg">
+          <table role="table" aria-label="Line items" className="w-full text-xs text-left">
+            <thead role="rowgroup" className="bg-[#145C32] text-white font-semibold">
+              <tr role="row">
+                <th scope="col" role="columnheader" className="py-2 px-3 w-8">#</th>
+                <th scope="col" role="columnheader" className="py-2 px-3 min-w-[200px]">Description</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-24">HSN/SAC</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-16">Qty</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-16">Unit</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-24 text-right">Rate (₹)</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-20 text-center">GST %</th>
+                <th scope="col" role="columnheader" className="py-2 px-3 w-28 text-right">Taxable</th>
+                <th scope="col" role="columnheader" className="py-2 px-2 w-10 text-center"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-800">
+            <tbody role="rowgroup" className="divide-y divide-slate-200 text-slate-800">
               {items.map((it, idx) => {
                 const itemTaxable = Math.max(0, (it.quantity || 1) * (it.unitPrice || 0) - (it.discount || 0));
                 return (
-                  <tr key={idx} className="hover:bg-slate-50">
-                    <td className="py-2 px-3 text-slate-500 font-medium">{idx + 1}</td>
-                    <td className="py-2 px-3">
+                  <tr role="row" key={idx} className="hover:bg-slate-50">
+                    <td role="cell" className="line-item-index py-2 px-3 text-slate-500 font-medium"><span className="line-item-label" aria-hidden="true">Item </span>{idx + 1}</td>
+                    <td role="cell" className="line-item-description py-2 px-3">
+                      <span className="line-item-label" aria-hidden="true">Description</span>
                       <Input
+                        aria-label="Description"
                         value={it.description}
                         onChange={(e) => handleItemChange(idx, "description", e.target.value)}
                         className="h-8 text-xs"
@@ -449,16 +451,20 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
                         required
                       />
                     </td>
-                    <td className="py-2 px-2">
+                    <td role="cell" className="py-2 px-2">
+                      <span className="line-item-label" aria-hidden="true">HSN/SAC</span>
                       <Input
+                        aria-label="HSN/SAC"
                         value={it.hsnCode}
                         onChange={(e) => handleItemChange(idx, "hsnCode", e.target.value)}
                         className="h-8 text-xs font-mono"
                         placeholder="85414011"
                       />
                     </td>
-                    <td className="py-2 px-2">
+                    <td role="cell" className="py-2 px-2">
+                      <span className="line-item-label" aria-hidden="true">Quantity</span>
                       <Input
+                        aria-label="Quantity"
                         type="number"
                         min="1"
                         value={it.quantity}
@@ -466,16 +472,20 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
                         className="h-8 text-xs text-center"
                       />
                     </td>
-                    <td className="py-2 px-2">
+                    <td role="cell" className="py-2 px-2">
+                      <span className="line-item-label" aria-hidden="true">Unit</span>
                       <Input
+                        aria-label="Unit"
                         value={it.unit}
                         onChange={(e) => handleItemChange(idx, "unit", e.target.value)}
                         className="h-8 text-xs text-center"
                         placeholder="Nos"
                       />
                     </td>
-                    <td className="py-2 px-2">
+                    <td role="cell" className="py-2 px-2">
+                      <span className="line-item-label" aria-hidden="true">Unit price (₹)</span>
                       <Input
+                        aria-label="Unit price (₹)"
                         type="number"
                         min="0"
                         step="0.01"
@@ -485,8 +495,10 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
                         required
                       />
                     </td>
-                    <td className="py-2 px-2">
+                    <td role="cell" className="py-2 px-2">
+                      <span className="line-item-label" aria-hidden="true">GST %</span>
                       <select
+                        aria-label="GST %"
                         value={it.gstRate}
                         onChange={(e) => handleItemChange(idx, "gstRate", parseFloat(e.target.value) || 0)}
                         className="w-full h-8 px-1 rounded-md border border-slate-300 text-xs text-center font-semibold text-[#145C32]"
@@ -498,13 +510,15 @@ export function CreateInvoiceClient({ customers, products = [] }: CreateInvoiceC
                         <option value="28">28%</option>
                       </select>
                     </td>
-                    <td className="py-2 px-3 text-right font-mono font-semibold text-slate-900">
+                    <td role="cell" className="line-item-total py-2 px-3 text-right font-mono font-semibold text-slate-900">
+                      <span className="line-item-label" aria-hidden="true">Taxable</span>
                       {formatINR(itemTaxable)}
                     </td>
-                    <td className="py-2 px-2 text-center">
+                    <td role="cell" className="line-item-remove py-2 px-2 text-center">
                       {items.length > 1 && (
                         <button
                           type="button"
+                          aria-label={`Remove item ${idx + 1}`}
                           onClick={() => handleRemoveItem(idx)}
                           className="p-1 text-slate-400 hover:text-rose-600 rounded transition-colors"
                         >

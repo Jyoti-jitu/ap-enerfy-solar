@@ -84,8 +84,8 @@ export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageP
   return (
     <div className="w-full space-y-6 pb-12">
       {/* Top Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <Button variant="outline" size="sm" asChild className="gap-1.5">
             <Link href="/invoices">
               <ArrowLeft className="w-4 h-4" />
@@ -133,7 +133,7 @@ export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageP
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 [overflow-wrap:anywhere]">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Billed</p>
           <p className="text-xl font-bold font-mono text-slate-900 mt-1">
@@ -170,9 +170,9 @@ export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageP
       </div>
 
       {/* Main Grid: Details + Quick A4 Preview Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Left Column: Customer & Items */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="min-w-0 xl:col-span-2 space-y-6">
           {/* Customer & Site Details Card */}
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
             <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
@@ -180,7 +180,7 @@ export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageP
               Customer & Installation Site Details
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs [overflow-wrap:anywhere]">
               <div>
                 <p className="text-slate-400 text-[11px] uppercase tracking-wider">Client Name</p>
                 <p className="font-bold text-slate-900 text-sm">{model.customer.name}</p>
@@ -241,30 +241,32 @@ export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageP
               <span className="text-xs text-slate-500">{model.items.length} items</span>
             </div>
 
-            <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-100">
-                <tr>
-                  <th className="py-2.5 px-3">Description</th>
-                  <th className="py-2.5 px-3 text-center">HSN</th>
-                  <th className="py-2.5 px-3 text-center">Qty</th>
-                  <th className="py-2.5 px-3 text-right">Rate</th>
-                  <th className="py-2.5 px-3 text-center">GST</th>
-                  <th className="py-2.5 px-3 text-right">Total</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {model.items.map((it, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/50">
-                    <td className="py-2.5 px-3 font-medium text-slate-900">{it.description}</td>
-                    <td className="py-2.5 px-3 text-center font-mono text-slate-500">{it.hsnCode}</td>
-                    <td className="py-2.5 px-3 text-center font-semibold">{it.quantity} {it.unit}</td>
-                    <td className="py-2.5 px-3 text-right font-mono">{formatINR(it.unitPrice)}</td>
-                    <td className="py-2.5 px-3 text-center font-semibold text-[#145C32]">{it.gstRate}%</td>
-                    <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{formatINR(it.totalAmount)}</td>
+            <div className="overflow-x-auto overscroll-x-contain" role="region" aria-label="Billed goods and services" tabIndex={0}>
+              <table className="w-full text-xs text-left">
+                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-100">
+                  <tr>
+                    <th className="py-2.5 px-3">Description</th>
+                    <th className="py-2.5 px-3 text-center">HSN</th>
+                    <th className="py-2.5 px-3 text-center">Qty</th>
+                    <th className="py-2.5 px-3 text-right">Rate</th>
+                    <th className="py-2.5 px-3 text-center">GST</th>
+                    <th className="py-2.5 px-3 text-right">Total</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {model.items.map((it, idx) => (
+                    <tr key={idx} className="hover:bg-slate-50/50">
+                      <td className="py-2.5 px-3 font-medium text-slate-900">{it.description}</td>
+                      <td className="py-2.5 px-3 text-center font-mono text-slate-500">{it.hsnCode}</td>
+                      <td className="py-2.5 px-3 text-center font-semibold">{it.quantity} {it.unit}</td>
+                      <td className="py-2.5 px-3 text-right font-mono">{formatINR(it.unitPrice)}</td>
+                      <td className="py-2.5 px-3 text-center font-semibold text-[#145C32]">{it.gstRate}%</td>
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{formatINR(it.totalAmount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

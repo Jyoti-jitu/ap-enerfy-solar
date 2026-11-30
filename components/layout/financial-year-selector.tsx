@@ -33,11 +33,11 @@ export function FinancialYearSelector({
         <button
           type="button"
           aria-label="Select Financial Year"
-          className="h-9 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium hidden sm:flex items-center gap-1.5 transition-colors shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="size-11 justify-center xl:w-auto xl:px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           <Calendar className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-          <span className="font-semibold text-slate-800">{activeFy.label}</span>
-          <ChevronDown className="w-3 h-3 text-slate-400 flex-shrink-0" />
+          <span className="hidden xl:block font-semibold text-slate-800">{activeFy.label}</span>
+          <ChevronDown className="hidden xl:block w-3 h-3 text-slate-400 flex-shrink-0" />
         </button>
       </DropdownMenu.Trigger>
 

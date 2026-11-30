@@ -12,25 +12,31 @@ import { HelpModal } from "./help-modal";
 
 export function AppHeader({
   onOpenMobileMenu,
+  isMobileOpen = false,
   isCollapsed,
   onToggleCollapse,
 }: {
   onOpenMobileMenu: () => void;
+  isMobileOpen?: boolean;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
 }) {
   const [showHelp, setShowHelp] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 h-16 w-full bg-white border-b border-slate-200 px-3.5 sm:px-6 flex items-center justify-between gap-3 shadow-xs">
+    <header className="sticky top-0 z-30 h-14 sm:h-16 w-full bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-3 shadow-xs">
       {/* Left Section: Mobile Trigger, Desktop Collapse, Breadcrumbs */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 min-w-0">
         {/* Mobile Hamburger Drawer Trigger */}
         <button
           type="button"
+          id="mobile-navigation-trigger"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          aria-haspopup="dialog"
+          aria-expanded={isMobileOpen}
+          aria-controls={isMobileOpen ? "mobile-navigation" : undefined}
+          className="grid size-11 shrink-0 place-items-center lg:hidden rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -57,12 +63,12 @@ export function AppHeader({
       </div>
 
       {/* Center Section: Global Command Search */}
-      <div className="flex-1 max-w-xs sm:max-w-sm lg:max-w-md mx-2">
+      <div className="min-w-0 sm:flex-1 sm:max-w-sm lg:max-w-md ml-auto sm:mx-1">
         <GlobalSearch />
       </div>
 
       {/* Right Section: Branch, FY, Notifications, Help, User */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <BranchSelector />
         <FinancialYearSelector />
         <NotificationMenu />

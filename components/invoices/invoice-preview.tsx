@@ -10,32 +10,54 @@ interface InvoicePreviewProps {
 }
 
 export function InvoicePreview({ model }: InvoicePreviewProps) {
-  const [zoom, setZoom] = useState<number>(1.0);
+  const [manualZoom, setManualZoom] = useState<number | null>(null);
+  const [fitWidth, setFitWidth] = useState(false);
+  const [dimensions, setDimensions] = useState({ viewport: 0, width: 794, height: 1123 });
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
-  const handleZoomIn = () => setZoom((prev) => Math.min(2.0, Math.round((prev + 0.1) * 10) / 10));
-  const handleZoomOut = () => setZoom((prev) => Math.max(0.4, Math.round((prev - 0.1) * 10) / 10));
-  const handleZoomReset = () => setZoom(1.0);
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const sheet = sheetRef.current;
+    if (!viewport || !sheet) return;
 
-  const handleFitWidth = () => {
-    if (!containerRef.current) return;
-    const containerWidth = containerRef.current.clientWidth - 48; // padding
-    // 210mm in pixels at 96 DPI is approximately 794px
-    const a4WidthPx = 794;
-    const calculatedZoom = Math.min(1.5, Math.max(0.5, containerWidth / a4WidthPx));
-    setZoom(Math.round(calculatedZoom * 100) / 100);
-  };
+    const measure = () => {
+      setDimensions({
+        viewport: viewport.clientWidth,
+        width: sheet.offsetWidth,
+        height: sheet.offsetHeight,
+      });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(sheet);
+    measure();
+    return () => observer.disconnect();
+  }, []);
 
-  const handleToggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen?.().catch(() => {});
-      setIsFullscreen(true);
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-      setIsFullscreen(false);
+  const widthScale = dimensions.viewport ? dimensions.viewport / dimensions.width : 1;
+  const zoom = manualZoom ?? Math.min(fitWidth ? 1.5 : 1, widthScale);
+
+  const handleZoomIn = () => setManualZoom(Math.min(2, Math.round((zoom + 0.1) * 100) / 100));
+  const handleZoomOut = () => setManualZoom(Math.max(0.2, Math.round((zoom - 0.1) * 100) / 100));
+
+  const handleToggleFullscreen = async () => {
+    if (document.fullscreenElement === containerRef.current) {
+      await document.exitFullscreen();
+      return;
     }
+    if (isFullscreen) {
+      setIsFullscreen(false);
+      return;
+    }
+    try {
+      await containerRef.current?.requestFullscreen?.();
+    } catch {
+      // Use the fixed-position preview if native fullscreen is unavailable.
+    }
+    setIsFullscreen(true);
   };
 
   useEffect(() => {
@@ -50,7 +72,7 @@ export function InvoicePreview({ model }: InvoicePreviewProps) {
     <div
       ref={containerRef}
       className={`min-h-screen flex flex-col bg-slate-100 dark:bg-slate-950 ${
-        isFullscreen ? "fixed inset-0 z-50 overflow-auto" : ""
+        isFullscreen ? "fixed inset-0 z-50 overflow-auto print:static print:overflow-visible" : ""
       }`}
     >
       {/* Top Controls Toolbar */}
@@ -61,24 +83,30 @@ export function InvoicePreview({ model }: InvoicePreviewProps) {
         zoom={zoom}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
-        onZoomReset={handleZoomReset}
-        onFitWidth={handleFitWidth}
+        onZoomReset={() => setManualZoom(1)}
+        onFitWidth={() => {
+          setFitWidth(true);
+          setManualZoom(null);
+        }}
         isFullscreen={isFullscreen}
         onToggleFullscreen={handleToggleFullscreen}
       />
 
       {/* Main Workspace Preview Canvas */}
-      <div className="invoice-workspace-bg flex-1 overflow-auto p-4 md:p-8 flex items-start justify-center">
-        <div
-          ref={sheetRef}
-          style={{
-            transform: `scale(${zoom})`,
-            transformOrigin: "top center",
-            transition: "transform 0.15s ease-out",
-          }}
-          className="shadow-2xl border border-slate-300 dark:border-slate-800 rounded-sm bg-white print:border-none print:shadow-none"
-        >
-          <InvoiceDocument model={model} />
+      <div role="region" aria-label="Invoice preview" tabIndex={0} className="invoice-workspace-bg flex-1 overflow-auto overscroll-x-contain px-3 py-4 sm:p-6 md:p-8 print:overflow-visible">
+        <div ref={viewportRef}>
+          <div
+            style={{ width: dimensions.width * zoom, height: dimensions.height * zoom }}
+            className="relative mx-auto overflow-hidden rounded-sm shadow-2xl ring-1 ring-slate-300 print:!h-auto print:!w-full print:overflow-visible print:shadow-none print:ring-0"
+          >
+            <div
+              ref={sheetRef}
+              style={{ transform: `scale(${zoom})` }}
+              className="absolute left-0 top-0 w-max origin-top-left print:static print:w-full print:!transform-none"
+            >
+              <InvoiceDocument model={model} />
+            </div>
+          </div>
         </div>
       </div>
     </div>

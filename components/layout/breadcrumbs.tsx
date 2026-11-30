@@ -53,10 +53,10 @@ export function Breadcrumbs({
   }
 
   return (
-    <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-slate-500">
+    <nav aria-label="Breadcrumb" className="hidden min-w-0 md:flex items-center gap-1.5 text-xs text-slate-500">
       <Link
         href="/dashboard"
-        className="hover:text-emerald-700 transition-colors flex items-center gap-1"
+        className="hover:text-emerald-700 transition-colors flex shrink-0 items-center gap-1"
         title="Dashboard"
       >
         <Home className="w-3.5 h-3.5 text-slate-400 hover:text-emerald-600" />

@@ -82,7 +82,7 @@ export default async function WarrantiesPage() {
           <span className="text-xs text-slate-500 font-semibold">{warranties.length} Certificates</span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-700 font-bold uppercase tracking-wider text-[11px]">
@@ -135,7 +135,7 @@ export default async function WarrantiesPage() {
           <span className="text-xs text-slate-500 font-semibold">{amcContracts.length} Contracts</span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-700 font-bold uppercase tracking-wider text-[11px]">

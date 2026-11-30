@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AppSidebar } from "./app-sidebar";
 import { MobileSidebar } from "./mobile-sidebar";
@@ -17,10 +17,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     toggleCollapsed,
     isMobileOpen,
     setIsMobileOpen,
-    isMounted,
   } = useSidebar();
 
   const [showHelp, setShowHelp] = useState(false);
+  const closeMobileMenu = useCallback(() => setIsMobileOpen(false), [setIsMobileOpen]);
 
   // Dedicated full-screen routes that bypass the dashboard sidebar & header
   const isFullScreenPage =
@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isFullScreenPage) {
     return (
-      <main className="min-h-screen w-full bg-slate-100 dark:bg-slate-950">
+      <main className="min-h-dvh w-full bg-slate-100 dark:bg-slate-950">
         {children}
         <Toaster position="top-right" />
       </main>
@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isAuthPage) {
     return (
-      <main className="min-h-screen w-full bg-[#081713]">
+      <main className="min-h-dvh w-full bg-[#081713]">
         {children}
         <Toaster position="top-right" />
       </main>
@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F6F8FA] flex flex-col antialiased text-slate-900 selection:bg-emerald-500/20 selection:text-emerald-950">
+    <div className="min-h-dvh w-full bg-[#F6F8FA] flex flex-col antialiased text-slate-900 selection:bg-emerald-500/20 selection:text-emerald-950">
       {/* Accessibility Skip-to-content Link */}
       <a
         href="#main-content"
@@ -72,20 +72,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Off-Canvas Drawer (Slide-In) */}
       <MobileSidebar
         isOpen={isMobileOpen}
-        onClose={() => setIsMobileOpen(false)}
-        onOpenHelp={() => setShowHelp(true)}
+        onClose={closeMobileMenu}
+        onOpenHelp={() => {
+          closeMobileMenu();
+          setShowHelp(true);
+        }}
       />
 
       {/* Main Workspace Frame */}
       <div
         className={cn(
-          "flex flex-col min-h-screen w-full transition-all duration-300 ease-in-out",
+          "flex flex-col min-h-dvh w-full transition-[padding] duration-300 ease-in-out motion-reduce:transition-none",
           isCollapsed ? "lg:pl-[72px]" : "lg:pl-[248px]"
         )}
       >
         {/* Sticky Top Navigation Header */}
         <AppHeader
           onOpenMobileMenu={() => setIsMobileOpen(true)}
+          isMobileOpen={isMobileOpen}
           isCollapsed={isCollapsed}
           onToggleCollapse={toggleCollapsed}
         />
@@ -94,7 +98,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 w-full px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 max-w-none app-main-content focus:outline-none"
+          className="app-main-content flex-1 w-full min-w-0 px-3 py-4 sm:px-6 sm:py-6 xl:px-8 xl:py-7 focus:outline-none"
         >
           {children}
         </main>
